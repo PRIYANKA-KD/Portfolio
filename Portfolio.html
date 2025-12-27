@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priyanka K | CSE Student Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 80px 40px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #777;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #333;
+        }
+
+        .about-content {
+            display: grid;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .info-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #667eea;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .achievement-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .achievement-card p {
+            color: #666;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 50px;
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+        }
+
+        .contact-item svg {
+            width: 24px;
+            height: 24px;
+            fill: #667eea;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .languages-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .languages-container h4 {
+            font-size: 22px;
+            color: #667eea;
+            margin-bottom: 25px;
+        }
+
+        .languages-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .language-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .language-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .soft-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .soft-skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .soft-skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .soft-skill-card h4 {
+            font-size: 18px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .soft-skill-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-card svg {
+            width: 40px;
+            height: 40px;
+            fill: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h4 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .contact-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: #764ba2;
+        }
+
+        .contact-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            h3 {
+                font-size: 26px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                gap: 10px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Priyanka K</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="home" class="hero">
+            <h1>Priyanka K</h1>
+            <h2>Computer Science & Engineering Student</h2>
+            <p>Second Year | Bannari Amman Institute of Technology, Sathyamangalam</p>
+        </section>
+
+        <section id="about">
+            <h3>About Me</h3>
+            <div class="about-content">
+                <div class="info-item">
+                    <strong>Education</strong>
+                    Currently pursuing B.E. Computer Science and Engineering (2nd Year) at Bannari Amman Institute of Technology, Sathyamangalam
+                </div>
+                <div class="info-item">
+                    <strong>Passion</strong>
+                    Enthusiastic about technology, artificial intelligence, and software development. Constantly learning and exploring new technologies to expand my skill set.
+                </div>
+                <div class="info-item">
+                    <strong>Goal</strong>
+                    To leverage my technical knowledge and problem-solving skills to contribute to innovative projects and make a meaningful impact in the field of computer science.
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements">
+            <h3>Achievements & Certifications</h3>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <h4>🏆 Smart India Hackathon 2025</h4>
+                    <p>Participated in SIH 25, working on innovative solutions to real-world problems alongside talented teams from across India.</p>
+                </div>
+                <div class="achievement-card">
+                    <h4>🤖 Oracle AI Fundamentals</h4>
+                    <p>Certified in Oracle AI Fundamentals, demonstrating proficiency in artificial intelligence concepts and Oracle's AI technologies.</p>
+                </div>
+                <div class="achievement-card">
+                    <h4>📚 NPTEL Certification</h4>
+                    <p>Successfully completed NPTEL online certification course, showcasing dedication to continuous learning and academic excellence.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h3>Technical Skills</h3>
+            <div class="languages-container">
+                <h4>Programming Languages</h4>
+                <div class="languages-list">
+                    <span class="language-badge">C</span>
+                    <span class="language-badge">Python</span>
+                    <span class="language-badge">HTML (Basics)</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="soft-skills">
+            <h3>Soft Skills</h3>
+            <div class="soft-skills-grid">
+                <div class="soft-skill-card">
+                    <div class="skill-icon">💡</div>
+                    <h4>Problem Solving</h4>
+                    <p>Analytical thinking and creative approach to tackle complex challenges</p>
+                </div>
+                <div class="soft-skill-card">
+                    <div class="skill-icon">🤝</div>
+                    <h4>Team Collaboration</h4>
+                    <p>Effective team player with strong interpersonal communication skills</p>
+                </div>
+                <div class="soft-skill-card">
+                    <div class="skill-icon">⏱️</div>
+                    <h4>Time Management</h4>
+                    <p>Ability to prioritize tasks and meet deadlines efficiently</p>
+                </div>
+                <div class="soft-skill-card">
+                    <div class="skill-icon">🎯</div>
+                    <h4>Quick Learner</h4>
+                    <p>Adaptable and eager to learn new technologies and methodologies</p>
+                </div>
+                <div class="soft-skill-card">
+                    <div class="skill-icon">💬</div>
+                    <h4>Communication</h4>
+                    <p>Clear and effective communication in technical and non-technical contexts</p>
+                </div>
+                <div class="soft-skill-card">
+                    <div class="skill-icon">🔍</div>
+                    <h4>Attention to Detail</h4>
+                    <p>Meticulous approach ensuring quality and accuracy in work</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h3>Get In Touch</h3>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Feel free to reach out for collaborations, opportunities, or just to connect!</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <h4>Email</h4>
+                    <a href="mailto:priyankak.cs24@bitsathy.ac.in">priyankak.cs24@bitsathy.ac.in</a>
+                </div>
+                <div class="contact-card">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <h4>Phone</h4>
+                    <a href="tel:9488766623">+91 9488766623</a>
+                </div>
+                <div class="contact-card">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <h4>Location</h4>
+                    <p>Bannari Amman Institute of Technology<br>Sathyamangalam, Tamil Nadu</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Priyanka K. All rights reserved.</p>
+    </footer>
+</body>
+</html>
